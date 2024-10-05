@@ -5,9 +5,9 @@
 ## Anggota Kelompok
 | NRP | Nama |
 |:-----------:|:--------:|
-| 5025xxxxxx  | xxxxxxxxxxxxxxx  |
-| 5025xxxxxx  | xxxxxxxxxxxxxxx  |
-| 5025xxxxxx  | xxxxxxxxxxxxxxx  |
+| 5025231016  | Muhammad Shafa Narariya  |
+| 5025231104  | Andi Nur Nabila Syalwani  |
+| 5025231109  | Muhammad Ammar Ghifari  |
 
 ## Link Deployment
 

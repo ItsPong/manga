@@ -1,0 +1,130 @@
+.container {
+  position: relative;
+  width: 1000px;
+  height: 600px;
+  background: #f5f5f5;
+  box-shadow: 0 10px 40px #000000;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.mainImage {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.mainImage .item {
+  border-radius: 20px;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.thumbnailContainer h1 {
+  font-size: 6rem;
+  font-weight: 800;
+  position: absolute;
+  width: 100%;
+  top: -120px;
+  color: white;
+}
+
+.thumbnailContainer .item {
+  width: 100%;
+  height: 250px;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+}
+
+.content {
+  position: relative;
+  top: 80%;
+  left: 100px;
+  width: 300px;
+  text-align: left;
+  transform: translate(0, -50%);
+  color: white;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 20px;
+  background: rgba(17, 24, 39, 0.75);
+  background: linear-gradient(
+    to top,
+    rgba(17, 24, 39, 0.95),
+    rgba(17, 24, 39, 0.25)
+  );
+}
+
+.content .name {
+  font-size: 4rem;
+  font-weight: 800;
+  color: white;
+}
+
+.content .des {
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+
+.thumbnailContainer {
+  position: absolute;
+  right: -120px;
+  top: 50%;
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.thumbnail {
+  margin: 0 10px;
+  width: 150px;
+  height: 100px;
+  background-size: cover;
+  background-position: center;
+}
+
+.button {
+  padding: 0.75rem 2rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  border: none;
+  text-align: center;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+  background-color: #d53c6a;
+  color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.buttons button {
+  position: relative;
+  left: 40%;
+  top: -70px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  margin: 0 5px;
+  transition: 0.3s;
+  background: #ffffff;
+  color: #d53c6a;
+  opacity: 50%;
+}
+
+.buttons button:hover {
+  background: #ababab;
+  color: #fff;
+}

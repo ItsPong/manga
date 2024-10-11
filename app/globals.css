@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@100..1000&display=swap");
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -10,6 +12,12 @@
   }
 }
 
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
 html,
 body {
   max-width: 100vw;
@@ -19,20 +27,293 @@ body {
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  /* font-family: Arial, Helvetica, sans-serif; */
+  font-family: "Afacad Flux", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 65px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  padding: 0 50px;
+  color: #ffffff;
+  /* background-color: #460e2b; */
+  backdrop-filter: blur(5px) brightness(0.5);
+}
+
+header a {
+  color: #ffffff;
+  font-family: "Afacad Flux", sans-serif;
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.logo a {
+  font-size: 35px;
+}
+
+.nav,
+.dropdown,
+.arrow-down,
+.logo,
+.logo-search-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.dropdown a {
+  margin-right: 2px;
+}
+
+.dropdown svg {
+  height: 20px;
+  width: 20px;
+  cursor: pointer;
+}
+
+.search-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  width: 100%;
+  height: 33px;
+  max-width: 400px;
+  border-radius: 50px;
+  margin-top: 5px;
+  margin-left: 30px;
+  border: 1px solid;
+  border-color: #ffffff;
+  transition: all 0.3s ease-in-out;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0px 20px;
+  outline: none;
+  border: none;
+  color: #ffffff;
+  background-color: transparent;
+}
+
+.search-btn {
+  background-color: transparent;
+  padding-right: 20px;
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.search-btn:hover .search-icon {
+  color: #007bff;
+}
+
+.color-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 0, 255, 0.4);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.hero-section {
+  position: relative;
+  background-image: url("/assets/kakashi-hatake-falling-snow-anime-naruto-gif-desktop-wallpaper.gif");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(17, 24, 39, 0.75);
+  background: linear-gradient(
+    to right,
+    rgba(17, 24, 39, 0.95),
+    rgba(17, 24, 39, 0.25)
+  );
+}
+
+.hero-content {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.hero-text {
+  max-width: 600px;
+  text-align: left;
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  color: white;
+}
+
+.hero-text h1 .highlight {
+  display: block;
+  font-size: 3rem;
+  color: #d53c6a;
+}
+
+.hero-text p {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+  color: white;
+  line-height: 1.75;
+}
+
+.hero-buttons {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: left;
+}
+
+.hero-buttons .btn {
+  padding: 0.75rem 2rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  text-align: center;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+}
+
+.hero-buttons .btn-primary {
+  background-color: #d53c6a;
+  color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.hero-buttons .btn-primary:hover {
+  background-color: #e11d48;
+}
+
+.hero-buttons .btn-secondary {
+  background-color: white;
+  color: #d53c6a;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.hero-buttons .btn-secondary:hover {
+  color: #d53c6a;
+}
+
+.arrow-down {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 35px;
+  color: #fddddd;
+  opacity: 70%;
+  font-size: 2rem;
+  gap: -30px;
+}
+
+.arrow-down svg {
+  height: 100px;
+  width: 100px;
+  cursor: pointer;
   margin: 0;
+}
+
+.arrow-down svg:first-child {
+  transform: translateY(125px);
+}
+
+.arrow-down svg:last-child {
+  transform: translateY(0px);
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+.manga-content {
+  padding: 100px;
+  padding-top: 180px;
+  width: 100vw;
+  background: linear-gradient(to bottom, #000000, #460e2b);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.manga-content2 {
+  width: 100vw;
+  padding-bottom: 150px;
+  background: linear-gradient(to bottom, #460e2b, #7c183c, #130208);
+}
+
+.footerbg {
+  background-color: #000000;
+}
+
+footer {
+  padding-top: 20px;
+  text-align: center;
+  color: white;
+}
+
+.contact {
+  padding: 10px 0;
+}
+
+.fa-ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.fa-ul li {
+  margin: 0 5px;
+}
+
+.fa-ul a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.credit {
+  padding-bottom: 20px;
+  font-size: 14px;
 }
 
 @media (prefers-color-scheme: dark) {

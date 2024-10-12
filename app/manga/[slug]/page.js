@@ -1,6 +1,10 @@
+"use client"; // This component should be a Client Component
+
+import { useState } from 'react';
 import { mangaList } from "@/data/mangaData";
 import { notFound } from "next/navigation";
-import styles from "./mangaDetail.module.css";
+import ImageModal from './ImageModal'; // Adjust the import path if necessary
+import styles from './mangaDetail.module.css'; // Your existing CSS styles
 
 export default function MangaDetail({ params }) {
   const { slug } = params;
@@ -10,6 +14,14 @@ export default function MangaDetail({ params }) {
     notFound();
   }
 
+  const [selectedChapter, setSelectedChapter] = useState(null);
+  const [isModalOpen, setModalOpen] = useState(false);
+
+  const handleImageClick = (chapter) => {
+    setSelectedChapter(chapter);
+    setModalOpen(true);
+  };
+
   return (
     <div className={styles.container}>
       <h1 className={styles.title}>{manga.title}</h1>
@@ -18,11 +30,21 @@ export default function MangaDetail({ params }) {
       <ul className={styles.chapterList}>
         {manga.chapters.map((chapter) => (
           <li key={chapter.chapter}>
-            Chapter {chapter.chapter}: {chapter.title}
+            <button 
+              className={styles.readButton} 
+              onClick={() => handleImageClick(chapter)} // Pass the entire chapter object
+            >
+              Chapter {chapter.chapter}: {chapter.title}
+            </button>
           </li>
         ))}
       </ul>
+      {isModalOpen && (
+        <ImageModal 
+          images={selectedChapter?.images} // Ensure this is passed correctly
+          onClose={() => setModalOpen(false)} 
+        />
+      )}
     </div>
   );
-  
 }

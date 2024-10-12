@@ -19,8 +19,16 @@ export const mangaList = [
     description: "Perjalanan Naruto menjadi Hokage.",
     url: "/assets/naruto.png",
     chapters: [
-      { chapter: 1, title: "Uzumaki Naruto" },
-      { chapter: 2, title: "Konohamaru" },
+      {
+        chapter: 1,
+        title: "Chapter 1 Title",
+        images: Array.from({ length: 54 }, (_, i) => `/manga/naruto/chapter-1/${(i + 1).toString().padStart(2, '0')}.png`), // 01.png to 54.png
+      },
+      {
+        chapter: 2,
+        title: "Chapter 2 Title",
+        images: Array.from({ length: 23 }, (_, i) => `/manga/naruto/chapter-2/${(i + 1).toString().padStart(2, '0')}.png`), // 01.png to 23.png
+      },
     ],
   },
 

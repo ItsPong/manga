@@ -1,12 +1,33 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import styles from "./page.module.css";
-import { mangaList } from "@/data/mangaData";
 import Header from "./element/header/page";
 import Welcome from "./element/welcome/page";
 import TopManga from "./element/topmanga/page";
 import Footer from "./element/footer/page";
 
 export default function Home() {
+  
+  const [mangaList, setMangaList] = useState([]);
+  useEffect(() => {
+    const fetchMangaData = async () => {
+      try {
+        const response = await fetch("/api/manga");
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+        const data = await response.json();
+        setMangaList(data);
+      } catch (error) {
+        console.error("Error fetching manga data:", error);
+      }
+    };
+
+    fetchMangaData();
+  }, []);
+
   return (
     <div>
       <Header />
@@ -28,7 +49,7 @@ export default function Home() {
                 <div
                   className={styles.cover}
                   style={{
-                    backgroundImage: `url("${manga.url}")`,
+                    backgroundImage: `url("${manga.image}")`,
                   }}></div>
                 <div className={styles.card}>
                   <h2>{manga.title}</h2>

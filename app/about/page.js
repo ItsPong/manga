@@ -5,11 +5,10 @@ import { BsWhatsapp, BsEnvelopeAtFill, BsFillTelephoneOutboundFill } from "react
 
 export default function AboutUs() {
 
-  // Ini gambarnya perlu diganti cok
   const teamMembers = [
-    { name: "Muhammad Shafa Narariya", id: "5025231016", image: "/assets/boku.png" },
-    { name: "Andi Nur Nabila Syalwani", id: "5025231104", image: "/assets/boku.png" },
-    { name: "Muhammad Ammar Ghifari", id: "5025231109", image: "/assets/boku.png" },
+    { name: "Muhammad Shafa Narariya", id: "5025231016", image: "/assets/profile_images/Shafa.png" },
+    { name: "Andi Nur Nabila Syalwani", id: "5025231104", image: "/assets/profile_images/Ilaa.png" },
+    { name: "Muhammad Ammar Ghifari", id: "5025231109", image: "/assets/profile_images/Ammar.png" },
   ];
 
   return (
@@ -20,9 +19,9 @@ export default function AboutUs() {
         <section className={styles.intro}>
           <h1 className={styles.title}>Meet Our Beautiful Team</h1>
           <p className={styles.description}>
-            We are a passionate group of individuals committed to excellence and innovation.
+            Kami adalah sekelompok individu yang bersemangat dan berkomitmen pada keunggulan dan inovasi.
             <br />
-            Together, we strive to make a difference in everything we do.
+            Bersama-sama, kami berusaha untuk membuat perbedaan dalam segala hal yang kami lakukan.
           </p>
           <a href="#contact" className={styles.contactButton}>
             Get In Touch
@@ -30,19 +29,15 @@ export default function AboutUs() {
         </section>
 
         <section className={styles.teamSection}>
-          <div className={styles.teamGrid}>
+          <div className={styles.teamContainer}>
             {teamMembers.map((member) => (
-              <div key={member.id} className={styles.teamCard}>
-                <div className={styles.imageWrapper}>
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className={styles.teamImage}
-                  />
-                </div>
-                <div className={styles.details}>
-                  <h3>{member.name}</h3>
-                  <p>ID: {member.id}</p>
+              <div className={styles.teamMember} key={member.id}>
+                <div className={styles.memberPhoto}>
+                  <img src={member.image} alt={`Foto ${member.name}`} />
+                  <div className={styles.memberInfo}>
+                    <p>{member.name}</p>
+                    <p>{member.id}</p>
+                  </div>
                 </div>
               </div>
             ))}
@@ -54,7 +49,7 @@ export default function AboutUs() {
             <div className={styles.contactInfo}>
               <h2 className={styles.contactTitle}>Call Us</h2>
               <p className={styles.contactDescription}>
-                Call our team Mon-Fri from 8am to 5pm.
+                Hubungi tim kami Senin-Jumat dari jam 8 pagi sampai 5 sore.
               </p>
               <div className={styles.contactDetails}>
                 <BsFillTelephoneOutboundFill />
@@ -63,16 +58,16 @@ export default function AboutUs() {
 
               <h2 className={styles.contactTitle}>Chat With Us</h2>
               <p className={styles.contactDescription}>
-                Speak to our friendly team via live chat.
+                Mulai obrolan dengan tim kami yang ramah melalui live chat.
               </p>
               <div className={styles.chatLinks}>
                 <div className={styles.chatLink}>
                   <BsEnvelopeAtFill />
-                  <span>Shoot us an email</span>
+                  <span>Kirim melalui email</span>
                 </div>
                 <div className={styles.chatLink}>
                   <BsWhatsapp />
-                  <span>Message us on WhatsApp</span>
+                  <span>Kirim melalui WhatsApp</span>
                 </div>
               </div>
             </div>

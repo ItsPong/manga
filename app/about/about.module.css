@@ -1,6 +1,7 @@
 .aboutUs {
   font-family: "Afacad Flux", sans-serif;
-  background-color: #1f0510;
+  background: rgb(31,5,16);
+  background: linear-gradient(180deg, rgba(31,5,16,1) 0%, rgba(213,60,106,1) 50%, rgba(116,31,57,1) 60%, rgba(19,2,8,1) 100%);
   color: #ff8274;
   line-height: 1.6;
 }
@@ -8,7 +9,6 @@
 .intro {
   text-align: center;
   padding: 100px 20px 50px;
-  background-color: #31051e;
 }
 
 .title {
@@ -39,76 +39,80 @@
 }
 
 .teamSection {
-  background-color: #1f0510;
-  padding: 50px 20px;
-}
-
-.teamGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
-  justify-items: center;
-}
-
-.teamCard {
-  background-color: #460e2b;
-  border-radius: 10px;
-  overflow: hidden;
-  transition: transform 0.3s ease;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  padding: 40px;
   text-align: center;
 }
 
-.teamCard:hover {
-  transform: translateY(-5px);
+.teamContainer {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
 }
 
-.imageWrapper {
+.teamMember {
+  position: relative;
+  width: 300px;
+  height: 350px;
   overflow: hidden;
+  background-color: #460e2b;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.teamImage {
-  width: 50%;
+.memberPhoto {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.memberPhoto img {
+  width: 80%;
   height: auto;
   filter: grayscale(100%);
-  transition: filter 0.3s ease;
+  transition: filter 0.5s;
 }
 
-.teamCard:hover .teamImage {
+.teamMember:hover .memberPhoto img {
   filter: grayscale(0%);
 }
 
-.details {
-  padding: 15px;
-  background-color: #31051e;
+.teamMember:hover {
+  transform: translateY(-8px);
+}
+
+.memberInfo {
+  position: absolute;
+  bottom: 10px;
+  left: 20px;
+  right: 20px;
+  background-color: #7c183c;
   color: #ff8274;
-}
-
-.details h3 {
-  margin: 0;
-  font-size: 1.2rem;
-}
-
-.details p {
-  margin: 5px 0 0;
-  color: #d53c6a;
+  text-align: center;
+  padding: 10px;
+  transition: opacity 0.5s;
 }
 
 .contactSection {
-  background-color: #31051e;
   padding: 50px 20px;
 }
 
 .contactContainer {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 40px;
   max-width: 1200px;
   margin: 0 auto;
+  background-color: #460e2b;
+  padding: 30px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .contactInfo {
   flex: 1;
-  margin-left: 20px;
+  margin-bottom: 20px;
 }
 
 .contactTitle {
@@ -116,16 +120,23 @@
   font-size: 2rem;
   color: #ff8274;
   margin-bottom: 10px;
+  border-bottom: 2px solid #ff8274;
+  padding-bottom: 5px;
 }
 
 .contactDescription {
-  margin-bottom: 15px;
+  margin-bottom: 20px;
+  font-size: 1rem;
+  color: #d53c6a;
+  line-height: 1.5;
 }
 
 .contactDetails {
   display: flex;
   align-items: center;
   margin-bottom: 15px;
+  font-size: 1.1rem;
+  color: #d53c6a;
 }
 
 .phoneNumber {
@@ -135,12 +146,19 @@
 .chatLinks {
   display: flex;
   flex-direction: column;
+  gap: 10px;
 }
 
 .chatLink {
   display: flex;
   align-items: center;
-  margin-bottom: 10px;
+  font-size: 1.1rem;
+  color: #d53c6a;
+  transition: color 0.3s ease;
+}
+
+.chatLink:hover {
+  color: #ff8274;
 }
 
 .chatLink span {
@@ -156,42 +174,48 @@
 .contactFormTitle {
   font-size: 2rem;
   color: #ff8274;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #ff8274;
+  padding-bottom: 5px;
 }
 
 .formGroup {
   display: flex;
   flex-direction: column;
-  padding-bottom: 15px;
+  padding-bottom: 20px;
 }
 
 .formLabel {
   color: #d53c6a;
+  margin-bottom: 5px;
+  font-weight: bold;
 }
 
 .formControl {
-  border: none;
-  border: 1px solid #d9d9d9;
-  border-radius: 0;
-  padding: 10px;
-  background-color: #460e2b;
-  color: #ff8274;
+  border: 1px solid #d53c6a;
+  border-radius: 5px;
+  padding: 12px;
+  background-color: #ff8274;
+  color: #fff;
+  transition: border-color 0.3s ease;
 }
 
 .formControl:focus {
   outline: none;
-  box-shadow: none;
   border-color: #ff8274;
 }
 
 .submitButton {
   background-color: #d53c6a;
   color: #ffffff;
-  padding: 10px 20px;
+  padding: 12px 20px;
   border: none;
   border-radius: 5px;
   cursor: pointer;
   transition: background-color 0.3s ease;
   height: 55px;
+  font-size: 1rem;
+  font-weight: bold;
 }
 
 .submitButton:hover {
@@ -206,4 +230,21 @@
   font-weight: bold;
   font-size: 12px;
   color: #000;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .contactContainer {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .contactInfo {
+    margin-right: 20px;
+    flex: 1;
+  }
+
+  .contactForm {
+    flex: 1;
+  }
 }

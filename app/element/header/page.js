@@ -1,4 +1,5 @@
 import ArrowDown from "../arrow-down/page";
+import Link from "next/link";
 
 export default function Header() {
   return (
@@ -21,12 +22,12 @@ export default function Header() {
         </form>
       </div>
       <div className="nav">
-        <a href="#home">Home</a>
+        <Link href="/">Home</Link>
         <div className="dropdown">
           <a href="#manga">Manga</a>
           <ArrowDown />
         </div>
-        <a href="#about">About</a>
+        <Link href="/about">About</Link>
       </div>
     </header>
   );

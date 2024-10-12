@@ -1,0 +1,209 @@
+.aboutUs {
+  font-family: "Afacad Flux", sans-serif;
+  background-color: #1f0510;
+  color: #ff8274;
+  line-height: 1.6;
+}
+
+.intro {
+  text-align: center;
+  padding: 100px 20px 50px;
+  background-color: #31051e;
+}
+
+.title {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #ff8274;
+}
+
+.description {
+  font-size: 1.2rem;
+  color: #d53c6a;
+  margin-bottom: 30px;
+}
+
+.contactButton {
+  background-color: #d53c6a;
+  color: #ffffff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.contactButton:hover {
+  background-color: #7c183c;
+}
+
+.teamSection {
+  background-color: #1f0510;
+  padding: 50px 20px;
+}
+
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  justify-items: center;
+}
+
+.teamCard {
+  background-color: #460e2b;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.teamCard:hover {
+  transform: translateY(-5px);
+}
+
+.imageWrapper {
+  overflow: hidden;
+}
+
+.teamImage {
+  width: 50%;
+  height: auto;
+  filter: grayscale(100%);
+  transition: filter 0.3s ease;
+}
+
+.teamCard:hover .teamImage {
+  filter: grayscale(0%);
+}
+
+.details {
+  padding: 15px;
+  background-color: #31051e;
+  color: #ff8274;
+}
+
+.details h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.details p {
+  margin: 5px 0 0;
+  color: #d53c6a;
+}
+
+.contactSection {
+  background-color: #31051e;
+  padding: 50px 20px;
+}
+
+.contactContainer {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.contactInfo {
+  flex: 1;
+  margin-left: 20px;
+}
+
+.contactTitle {
+  text-align: left;
+  font-size: 2rem;
+  color: #ff8274;
+  margin-bottom: 10px;
+}
+
+.contactDescription {
+  margin-bottom: 15px;
+}
+
+.contactDetails {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.phoneNumber {
+  margin-left: 10px;
+}
+
+.chatLinks {
+  display: flex;
+  flex-direction: column;
+}
+
+.chatLink {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.chatLink span {
+  margin-left: 10px;
+}
+
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.contactFormTitle {
+  font-size: 2rem;
+  color: #ff8274;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 15px;
+}
+
+.formLabel {
+  color: #d53c6a;
+}
+
+.formControl {
+  border: none;
+  border: 1px solid #d9d9d9;
+  border-radius: 0;
+  padding: 10px;
+  background-color: #460e2b;
+  color: #ff8274;
+}
+
+.formControl:focus {
+  outline: none;
+  box-shadow: none;
+  border-color: #ff8274;
+}
+
+.submitButton {
+  background-color: #d53c6a;
+  color: #ffffff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  height: 55px;
+}
+
+.submitButton:hover {
+  background-color: #7c183c;
+}
+
+.submitting {
+  float: left;
+  width: 100%;
+  padding: 10px 0;
+  display: none;
+  font-weight: bold;
+  font-size: 12px;
+  color: #000;
+}

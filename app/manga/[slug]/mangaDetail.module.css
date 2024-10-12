@@ -1,33 +1,63 @@
 .container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 2rem;
-    text-align: center;
-  }
-  
-  .title {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-  }
-  
-  .description {
-    font-size: 1.2rem;
-    color: #555;
-    margin-bottom: 2rem;
-  }
-  
-  .chapterTitle {
-    font-size: 1.75rem;
-    margin-bottom: 1rem;
-  }
-  
-  .chapterList {
-    list-style: none;
-    padding: 0;
-  }
-  
-  .chapterList li {
-    font-size: 1.1rem;
-    color: #333;
-    margin-bottom: 0.5rem;
-  }
+  max-width: 900px; /* Max width for better readability */
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  background-color: #ffffff; /* White background for contrast */
+  border-radius: 10px; /* Rounded corners */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Soft shadow */
+}
+
+.title {
+  font-family: 'Arial', sans-serif;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #333; /* Dark text color */
+}
+
+.description {
+  font-size: 1.2rem;
+  color: #555; /* Gray color for description */
+  margin-bottom: 2rem;
+  line-height: 1.5; /* Improve line spacing */
+}
+
+.chapterTitle {
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+  color: #1a1a1a; /* Darker color for titles */
+  border-bottom: 2px solid #0070f3; /* Underline with primary color */
+  padding-bottom: 0.5rem; /* Space below the title */
+}
+
+.chapterList {
+  list-style: none; /* Remove default list styles */
+  padding: 0; /* No padding */
+}
+
+.chapterList li {
+  font-size: 1.1rem;
+  color: #333; /* Darker color for chapters */
+  margin-bottom: 0.5rem;
+  transition: color 0.2s; /* Smooth color transition */
+}
+
+.chapterList li:hover {
+  color: #0070f3; /* Change color on hover */
+}
+
+.readButton {
+  margin-top: 1.5rem; /* Space above button */
+  padding: 0.75rem 1.5rem; /* Button padding */
+  font-size: 1.1rem; /* Button text size */
+  background-color: #0070f3; /* Primary color for button */
+  color: white; /* White text */
+  border: none; /* No border */
+  border-radius: 5px; /* Rounded corners */
+  cursor: pointer; /* Pointer cursor */
+  transition: background-color 0.3s ease; /* Smooth transition */
+}
+
+.readButton:hover {
+  background-color: #005bb5; /* Darker shade on hover */
+}

@@ -1,50 +1,101 @@
-"use client"; // This component should be a Client Component
+"use client";
 
-import { useState } from 'react';
-import { mangaList } from "@/data/mangaData";
+import { useEffect, useState } from 'react';
 import { notFound } from "next/navigation";
-import ImageModal from './ImageModal'; // Adjust the import path if necessary
-import styles from './mangaDetail.module.css'; // Your existing CSS styles
+import ImageModal from './ImageModal';
+import styles from './mangaDetail.module.css';
 
 export default function MangaDetail({ params }) {
+
   const { slug } = params;
-  const manga = mangaList.find((m) => m.slug === slug);
+  const [manga, setManga] = useState(null);
+  const [chapters, setChapters] = useState([]);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [chapterImages, setChapterImages] = useState([]);
+  
+  useEffect(() => {
+
+    const fetchManga = async () => {
+      
+      try {
+        
+        const response = await fetch(`/api/manga/${slug}`);
+        if (!response.ok) {
+          throw new Error("Failed to fetch manga data");
+        }
+
+        const data = await response.json();
+        setManga(data);
+        setChapters(data.chapters);
+
+      } catch(error) {
+          console.error("Error fetching manga data:", error);
+          notFound();
+      
+      }
+
+    };
+
+    fetchManga();
+
+  }, [slug]);
+
+  const handleChapterClick = async (chapterId) => {
+
+    try {
+
+      const response = await fetch(`/api/manga/${slug}/chapter/${chapterId}`);
+      if (!response.ok) {
+        throw new Error("Failed to fetch chapter images");
+      }
+
+      const data = await response.json();
+      setChapterImages(data.images);
+      setIsModalOpen(true);
+
+    } catch(error) {
+      console.error("Error fetching chapter images:", error);
+
+    }
+
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setChapterImages([]);
+
+  };
 
   if (!manga) {
-    notFound();
+    return <p>Loading...</p>;
   }
-
-  const [selectedChapter, setSelectedChapter] = useState(null);
-  const [isModalOpen, setModalOpen] = useState(false);
-
-  const handleImageClick = (chapter) => {
-    setSelectedChapter(chapter);
-    setModalOpen(true);
-  };
 
   return (
     <div className={styles.container}>
       <h1 className={styles.title}>{manga.title}</h1>
       <p className={styles.description}>{manga.description}</p>
       <h2 className={styles.chapterTitle}>Chapters</h2>
-      <ul className={styles.chapterList}>
-        {manga.chapters.map((chapter) => (
-          <li key={chapter.chapter}>
-            <button 
-              className={styles.readButton} 
-              onClick={() => handleImageClick(chapter)} // Pass the entire chapter object
-            >
-              Chapter {chapter.chapter}: {chapter.title}
-            </button>
-          </li>
-        ))}
-      </ul>
+      {
+      
+      manga.chapters.length > 0 ? 
+        
+        (<ul className={styles.chapterList}>
+          {chapters.map((chapter) => (
+              <li key={chapter.id}>
+                <button className={styles.readButton} onClick={() => handleChapterClick(chapter.id)}>
+                  Chapter {chapter.attributes.chapter}: {chapter.attributes.title || "No Title"}
+                </button>
+              </li>
+            )
+          )}          
+        </ul>) : (<p> No chapters available.</p>)
+        
+      }
+
       {isModalOpen && (
-        <ImageModal 
-          images={selectedChapter?.images} // Ensure this is passed correctly
-          onClose={() => setModalOpen(false)} 
-        />
+        <ImageModal images={chapterImages} onClose={closeModal} />
       )}
+
     </div>
   );
 }

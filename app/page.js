@@ -11,6 +11,7 @@ import Footer from "./element/footer/page";
 export default function Home() {
   
   const [mangaList, setMangaList] = useState([]);
+  
   useEffect(() => {
     const fetchMangaData = async () => {
       try {

@@ -1,4 +1,5 @@
 "use client";
+
 import Header from "../element/header/page";
 import Footer from "../element/footer/page";
 import styles from "./about.module.css";

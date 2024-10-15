@@ -5,7 +5,7 @@ import Link from "next/link";
 import styles from "./page.module.css";
 import Header from "./element/header/page";
 import Welcome from "./element/welcome/page";
-import TopManga from "./element/topmanga/page";
+// import TopManga from "./element/topmanga/page";
 import Footer from "./element/footer/page";
 
 export default function Home() {

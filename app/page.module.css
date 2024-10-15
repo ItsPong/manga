@@ -175,6 +175,9 @@ a.secondary {
   font-size: 4rem;
   color: #ffffff;
   margin: 0 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .grid {
@@ -190,6 +193,14 @@ a.secondary {
   border-radius: 0 0 8px 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   transition: transform 0.2s ease-in-out;
+}
+
+.cover:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.card:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
 }
 
 .gridcard:hover,
@@ -211,10 +222,10 @@ a.secondary {
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.card h2 {
-  font-size: 1.75rem;
-  margin-bottom: 0.5rem;
-  color: #1a1a1a;
+.card h4 {
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+  color: #000000;
 }
 
 .card p {
@@ -254,7 +265,14 @@ a.secondary {
   text-align: center;
   align-items: center;
   justify-content: center;
-  margin: 2rem 0 4rem 0;
+  padding: 2rem 0;
+}
+
+.divtop {
+  display: flex;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
 }
 
 .divider {
@@ -262,4 +280,22 @@ a.secondary {
   flex: 1;
   border-radius: 20px;
   background: white;
+}
+
+@media (max-width: 578px) {
+  .grid {
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 578px) and (max-width: 900px) {
+  .grid {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 901px) {
+  .secdivider .title {
+    font-size: 3rem;
+  }
 }

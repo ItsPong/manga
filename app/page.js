@@ -9,7 +9,6 @@ import TopManga from "./element/topmanga/page";
 import Footer from "./element/footer/page";
 
 export default function Home() {
-  
   const [mangaList, setMangaList] = useState([]);
 
   useEffect(() => {
@@ -23,7 +22,6 @@ export default function Home() {
         setMangaList(data);
       } catch (error) {
         console.error("Error fetching manga data:", error);
-        
       }
     };
 
@@ -34,35 +32,40 @@ export default function Home() {
     <div>
       <Header />
       <Welcome />
-      <div className="manga-content">
-        <TopManga />
-      </div>
-      <div className="manga-content2">
-        <div className={styles.container}>
-          <div className={styles.secdivider}>
-            <div className={styles.divider}></div>
-            <h1 className={styles.title}>Daftar Manga</h1>
-            <div className={styles.divider}></div>
-          </div>
-          <div className={styles.grid}>
-            {mangaList.map((manga) => (
-              <div key={manga.slug} className={styles.gridcard}>
-                <i class="fa-solid fa-book-open"></i>
-                <div
-                  className={styles.cover}
-                  style={{
-                    backgroundImage: `url("${manga.image}")`,
-                  }}></div>
-                <div className={styles.card}>
-                  <h2>{manga.title}</h2>
-                  <Link href={`/manga/${manga.slug}`} className={styles.link}>
-                    Baca sekarang
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
+      <div className="block"></div>
+      <section id="top-manga">
+        <div className="manga-content">
+          <TopManga />
         </div>
+      </section>
+      <div className="manga-content2">
+        <section id="daftar-manga">
+          <div className={styles.container}>
+            <div className={styles.secdivider}>
+              <div className={styles.divider}></div>
+              <h1 className={styles.title}>Daftar Manga</h1>
+              <div className={styles.divider}></div>
+            </div>
+            <div className={styles.grid}>
+              {mangaList.map((manga) => (
+                <div key={manga.slug} className={styles.gridcard}>
+                  <i class="fa-solid fa-book-open"></i>
+                  <div
+                    className={styles.cover}
+                    style={{
+                      backgroundImage: `url("${manga.image}")`,
+                    }}></div>
+                  <div className={styles.card}>
+                    <h4 className={styles.title}>{manga.title}</h4>
+                    <Link href={`/manga/${manga.slug}`} className={styles.link}>
+                      Baca sekarang
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
       <div className="footerbg">
         <Footer />

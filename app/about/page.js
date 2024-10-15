@@ -1,27 +1,44 @@
+"use client";
 import Header from "../element/header/page";
 import Footer from "../element/footer/page";
 import styles from "./about.module.css";
-import { BsWhatsapp, BsEnvelopeAtFill, BsFillTelephoneOutboundFill } from "react-icons/bs"; // Icons
+import {
+  BsWhatsapp,
+  BsEnvelopeAtFill,
+  BsFillTelephoneOutboundFill,
+} from "react-icons/bs"; // Icons
 
 export default function AboutUs() {
-
   const teamMembers = [
-    { name: "Muhammad Shafa Narariya", id: "5025231016", image: "/assets/profile_images/Shafa.png" },
-    { name: "Andi Nur Nabila Syalwani", id: "5025231104", image: "/assets/profile_images/Ilaa.png" },
-    { name: "Muhammad Ammar Ghifari", id: "5025231109", image: "/assets/profile_images/Ammar.png" },
+    {
+      name: "Muhammad Shafa Narariya",
+      id: "5025231016",
+      image: "/assets/profile_images/Shafa.png",
+    },
+    {
+      name: "Andi Nur Nabila Syalwani",
+      id: "5025231104",
+      image: "/assets/profile_images/Ilaa.png",
+    },
+    {
+      name: "Muhammad Ammar Ghifari",
+      id: "5025231109",
+      image: "/assets/profile_images/Ammar.png",
+    },
   ];
 
   return (
     <div className={styles.aboutUs}>
       <Header />
       <main>
-
         <section className={styles.intro}>
           <h1 className={styles.title}>Meet Our Beautiful Team</h1>
           <p className={styles.description}>
-            Kami adalah sekelompok individu yang bersemangat dan berkomitmen pada keunggulan dan inovasi.
+            Kami adalah sekelompok individu yang bersemangat dan berkomitmen
+            pada keunggulan dan inovasi.
             <br />
-            Bersama-sama, kami berusaha untuk membuat perbedaan dalam segala hal yang kami lakukan.
+            Bersama-sama, kami berusaha untuk membuat perbedaan dalam segala hal
+            yang kami lakukan.
           </p>
           <a href="#contact" className={styles.contactButton}>
             Get In Touch
@@ -72,32 +89,62 @@ export default function AboutUs() {
               </div>
             </div>
 
-            <form className={styles.contactForm} method="post" id="contactForm" name="contactForm">
+            <form
+              className={styles.contactForm}
+              method="post"
+              id="contactForm"
+              name="contactForm">
               <h2 className={styles.contactFormTitle}>Contact Us</h2>
               <div className={styles.formGroup}>
-                <label htmlFor="name" className={styles.formLabel}>Name</label>
-                <input type="text" className={styles.formControl} name="name" id="name" required />
+                <label htmlFor="name" className={styles.formLabel}>
+                  Name
+                </label>
+                <input
+                  type="text"
+                  className={styles.formControl}
+                  name="name"
+                  id="name"
+                  required
+                />
               </div>
               <div className={styles.formGroup}>
-                <label htmlFor="email" className={styles.formLabel}>Email</label>
-                <input type="email" className={styles.formControl} name="email" id="email" required />
+                <label htmlFor="email" className={styles.formLabel}>
+                  Email
+                </label>
+                <input
+                  type="email"
+                  className={styles.formControl}
+                  name="email"
+                  id="email"
+                  required
+                />
               </div>
               <div className={styles.formGroup}>
-                <label htmlFor="message" className={styles.formLabel}>Message</label>
-                <textarea className={styles.formControl} name="message" id="message" cols="30" rows="7" required></textarea>
+                <label htmlFor="message" className={styles.formLabel}>
+                  Message
+                </label>
+                <textarea
+                  className={styles.formControl}
+                  name="message"
+                  id="message"
+                  cols="30"
+                  rows="7"
+                  required></textarea>
               </div>
               <div className={styles.formGroup}>
-                <input type="submit" value="Send Message" className={styles.submitButton} />
+                <input
+                  type="submit"
+                  value="Send Message"
+                  className={styles.submitButton}
+                />
                 <span className={styles.submitting}></span>
               </div>
             </form>
           </div>
         </section>
-
       </main>
 
       <Footer />
-
     </div>
   );
 }

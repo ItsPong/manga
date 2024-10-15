@@ -2,7 +2,6 @@
   position: relative;
   width: 1000px;
   height: 600px;
-  background: #f5f5f5;
   box-shadow: 0 10px 40px #000000;
   border-radius: 20px;
   cursor: pointer;
@@ -21,6 +20,13 @@
   height: 100%;
   background-size: cover;
   background-position: center;
+}
+
+.thumbnailContainer .item:hover {
+  transform: scale(1.05);
+  border: 1px solid white;
+  transition: transform 0.2s ease-in-out;
+  box-shadow: 0px 0px 20px -5px rgba(0, 0, 0, 1);
 }
 
 .thumbnailContainer h1 {
@@ -42,7 +48,7 @@
 
 .content {
   position: relative;
-  top: 80%;
+  top: 50%;
   left: 100px;
   width: 300px;
   text-align: left;
@@ -60,8 +66,8 @@
   background: rgba(17, 24, 39, 0.75);
   background: linear-gradient(
     to top,
-    rgba(17, 24, 39, 0.95),
-    rgba(17, 24, 39, 0.25)
+    rgba(19, 2, 8, 0.95),
+    rgba(19, 2, 8, 0.25)
   );
 }
 
@@ -69,6 +75,9 @@
   font-size: 4rem;
   font-weight: 800;
   color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .content .des {
@@ -108,6 +117,10 @@
   cursor: pointer;
 }
 
+.button:hover {
+  background-color: #7c183c;
+}
+
 .buttons button {
   position: relative;
   left: 40%;
@@ -121,10 +134,130 @@
   transition: 0.3s;
   background: #ffffff;
   color: #d53c6a;
-  opacity: 50%;
+  opacity: 60%;
 }
 
 .buttons button:hover {
-  background: #ababab;
-  color: #fff;
+  background: #ffff;
+  color: #7c183c;
+  opacity: 1;
+}
+
+.top-sm-screen {
+  width: 100vw;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  position: relative;
+  top: 0;
+  z-index: 1000;
+  display: none;
+}
+
+.top-sm-screen h1 {
+  justify-content: center;
+  font-size: 3rem;
+  color: #d53c6a;
+  margin-top: 10px;
+  opacity: 70%;
+  transition: opacity 0.4s ease;
+}
+
+.top-sm-screen h1:hover {
+  opacity: 1;
+}
+
+.top-sm-screen h2:hover {
+  opacity: 1;
+}
+
+.top-sm-screen h2 {
+  margin-top: -30px;
+  margin-bottom: 10px;
+  justify-content: center;
+  font-size: 5rem;
+  color: #ffff;
+  opacity: 20%;
+  transition: opacity 0.4s ease;
+}
+
+@media (min-width: 600px) {
+  .top-sm-screen {
+    display: block;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .top-sm-screen {
+    display: block;
+  }
+}
+
+@media (max-width: 901px) {
+  .thumbnailContainer {
+    display: none;
+  }
+
+  .container {
+    width: 100vw;
+    height: 100vh;
+  }
+
+  .mainImage .item {
+    border-radius: 0px;
+  }
+
+  .overlay {
+    border-radius: 0px;
+  }
+
+  .buttons button {
+    left: 50%;
+    transform: translateX(-120%);
+    justify-content: center;
+    align-items: center;
+    top: -70px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1024px) {
+  /* large screens */
+
+  .thumbnailContainer {
+    right: -10px;
+    top: 50%;
+  }
+
+  .buttons button {
+    left: 50%;
+    transform: translateX(-120%);
+    justify-content: center;
+    align-items: center;
+    top: -70px;
+  }
+
+  .container {
+    width: 100vw;
+    height: 100vh;
+  }
+
+  .mainImage .item {
+    border-radius: 0px;
+  }
+
+  .overlay {
+    border-radius: 0px;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .thumbnailContainer {
+    right: -10px;
+    top: 50%;
+  }
+
+  .buttons button {
+    left: 35%;
+    top: -70px;
+  }
 }

@@ -1,4 +1,5 @@
 import ArrowDown from "../arrow-down/page";
+import Link from "next/link";
 
 export default function Welcome() {
   return (
@@ -10,7 +11,7 @@ export default function Welcome() {
           <div className="hero-text">
             <h1>
               Read Manga online
-              <strong className="highlight">
+              <strong className="highlight ">
                 {" "}
                 For free on Manga'S{" "}
                 <i class="fa-duotone fa-solid fa-ice-cream"></i>{" "}
@@ -22,19 +23,21 @@ export default function Welcome() {
               temukan cerita favoritmu hanya di sini.
             </p>
             <div className="hero-buttons">
-              <a href="#" className="btn btn-primary">
+              <a href="#top-manga" className="btn btn-primary">
                 Top Manga
               </a>
-              <a href="#" className="btn btn-secondary">
-                Genre
+              <a href="#daftar-manga" className="btn btn-secondary">
+                Daftar Manga
               </a>
             </div>
           </div>
         </div>
-        <div className="arrow-down ">
-          <ArrowDown />
-          <ArrowDown />
-        </div>
+        <Link href="#top-manga">
+          <div className="arrow-down ">
+            <ArrowDown />
+            <ArrowDown />
+          </div>
+        </Link>
       </section>
     </div>
   );

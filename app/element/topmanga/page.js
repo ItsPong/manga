@@ -1,8 +1,50 @@
-import { mangaList } from "@/data/mangaData";
+import { useEffect, useState } from "react";
 import styles from "./topmanga.module.css";
 import Link from "next/link";
 
 export default function TopManga() {
+  const [mangaList, setMangaList] = useState([]);
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const fetchMangaData = async () => {
+      try {
+        const response = await fetch("/api/manga");
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+        const data = await response.json();
+
+        const limitedMangaList = data.map((manga) => {
+          let description = manga.description;
+          const sentences = description.split(".");
+          if (sentences.length > 2) {
+            description = sentences.slice(0, 2).join(".") + ".";
+          }
+          return { ...manga, description };
+        });
+
+        setMangaList(limitedMangaList.slice(0, 4));
+      } catch (error) {
+        console.error("Error fetching manga data:", error);
+      }
+    };
+
+    fetchMangaData();
+  }, []);
+
+  const handleThumbnailClick = (clickedIndex) => {
+    setIndex(clickedIndex % 4);
+  };
+
+  const handleNext = () => {
+    setIndex((prevIndex) => (prevIndex + 1) % 4);
+  };
+
+  const handlePrev = () => {
+    setIndex((prevIndex) => (prevIndex - 1 + 4) % 4);
+  };
+
   return (
     <div className={styles.container}>
       <div className={styles.mainImage}>
@@ -11,19 +53,17 @@ export default function TopManga() {
           <div
             className={styles.item}
             style={{
-              backgroundImage: `url("${mangaList[0].url}")`,
+              backgroundImage: `url("${mangaList[index].image}")`,
             }}>
-            {" "}
             <div className={styles.content}>
-              <div className={styles.name}>{mangaList[0]?.title}</div>
+              <div className={styles.name}>{mangaList[index]?.title}</div>
               <div className={styles.des}>
-                {mangaList[0]?.description ||
-                  "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ab, eum!"}
+                {mangaList[index]?.description || "No description available"}
               </div>
               <Link
-                href={`/manga/${mangaList[0]?.title}`}
-                className={styles.link}>
-                <button className={styles.button}>Baca sekarang</button>
+                href={`/manga/${mangaList[index].slug}`}
+                className={styles.button}>
+                Baca sekarang
               </Link>
             </div>
           </div>
@@ -31,22 +71,28 @@ export default function TopManga() {
       </div>
       <div className={styles.thumbnailContainer}>
         <h1>TOP Manga</h1>
-        {mangaList.slice(1).map((manga) => (
-          <div key={manga.slug} className={styles.thumbnail}>
+        {mangaList.map((manga, i) =>
+          i !== index ? (
             <div
-              className={styles.item}
-              style={{
-                backgroundImage: `url("${manga.url}")`,
-              }}></div>
-          </div>
-        ))}
-      </div>{" "}
+              key={manga.slug}
+              className={styles.thumbnail}
+              onClick={() => handleThumbnailClick(i)}>
+              <div
+                className={styles.item}
+                style={{
+                  backgroundImage: `url("${manga.image}")`,
+                }}></div>
+            </div>
+          ) : null
+        )}
+      </div>
+
       <div className={styles.buttons}>
-        <button className={styles.prev}>
+        <button className={styles.prev} onClick={handlePrev}>
           <i className="fa-solid fa-chevron-left"></i>
         </button>
-        <button className={styles.next}>
-          <i class="fa-solid fa-chevron-right"></i>
+        <button className={styles.next} onClick={handleNext}>
+          <i className="fa-solid fa-chevron-right"></i>
         </button>
       </div>
     </div>

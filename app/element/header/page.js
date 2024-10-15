@@ -17,7 +17,7 @@ export default function Header() {
     <header>
       <div className="logo-search-container">
         <div id="home" className="logo">
-          <a href="#home">Manga'S</a>
+          <a href="/">Manga'S</a>
           <i class="fa-duotone fa-solid fa-ice-cream"></i>
         </div>
         <form className="search-container" onSubmit={handleSearchSubmit}>

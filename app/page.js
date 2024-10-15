@@ -5,7 +5,7 @@ import Link from "next/link";
 import styles from "./page.module.css";
 import Header from "./element/header/page";
 import Welcome from "./element/welcome/page";
-// import TopManga from "./element/topmanga/page";
+import TopManga from "./element/topmanga/page";
 import Footer from "./element/footer/page";
 
 export default function Home() {
@@ -30,12 +30,19 @@ export default function Home() {
     fetchMangaData();
   }, []);
 
+  const truncateTitle = (title, maxLength) => {
+    if (title.length > maxLength) {
+      return title.substring(0, maxLength - 3) + "...";
+    }
+    return title;
+  };
+
   return (
     <div>
       <Header />
       <Welcome />
       <div className="manga-content">
-        {/* <TopManga /> */}
+        <TopManga />
       </div>
       <div className="manga-content2">
         <div className={styles.container}>
@@ -54,7 +61,7 @@ export default function Home() {
                     backgroundImage: `url("${manga.image}")`,
                   }}></div>
                 <div className={styles.card}>
-                  <h2>{manga.title}</h2>
+                  <h2>{manga.title ? truncateTitle(manga.title, 40) : "No Title"}</h2>
                   <Link href={`/manga/${manga.slug}`} className={styles.link}>
                     Baca sekarang
                   </Link>

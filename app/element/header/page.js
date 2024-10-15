@@ -58,8 +58,13 @@ export default function Header() {
         );
         event.preventDefault();
       } else if (event.key === "Enter") {
-          if(input.trim()) {
-            window.location.href = `/search-results?query=${encodeURIComponent(input)}`;
+          if (selectedIndex >= 0) {
+            const selectedManga = filteredMangaList[selectedIndex];
+            window.location.href = `/manga/${selectedManga.slug}`;
+          } else {
+            if(input.trim()) {
+              window.location.href = `/search-results?query=${encodeURIComponent(input)}`;
+            }
           }
       }
     },

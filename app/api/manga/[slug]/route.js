@@ -1,6 +1,9 @@
 export async function GET(request, { params }) {
 
     const { slug } = params;
+    const url = new URL(request.url);
+    const page = parseInt(url.searchParams.get('page')) || 1;
+    const limit = 50;
 
     try {
         
@@ -19,18 +22,23 @@ export async function GET(request, { params }) {
           ? `https://uploads.mangadex.org/covers/${mangaDetail.id}/${coverArt.attributes.fileName}.256.jpg`
           : '';
 
-        const chapterResponse = await fetch(`https://api.mangadex.org/manga/${slug}/feed?limit=50&translatedLanguage[]=en&order[chapter]=asc`);
+        const chapterOffset = (page - 1) * limit;
+        const chapterResponse = await fetch(`https://api.mangadex.org/manga/${slug}/feed?limit=${limit}&offset=${chapterOffset}&translatedLanguage[]=en&order[chapter]=asc`);
+        
         if (!chapterResponse.ok) {
           throw new Error("Failed To Fetch Chapters");
         }
+
         const chapterData = await chapterResponse.json();
         const chapters = chapterData.data;
+        const totalChapters = chapterData.total;
 
         const manga = {
             title,
             description,
             image,
-            chapters
+            chapters,
+            totalChapters
         };
 
         return new Response(JSON.stringify(manga), {

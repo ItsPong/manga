@@ -1,3 +1,6 @@
+
+// Harus Dibenerin Lagi @Ilaa
+
 import { mangaList } from "@/data/mangaData";
 import styles from "./topmanga.module.css";
 import Link from "next/link";

@@ -12,14 +12,17 @@ export default function MangaDetail({ params }) {
   const [chapters, setChapters] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [chapterImages, setChapterImages] = useState([]);
-  
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalChapters, setTotalChapters] = useState(0);
+  const chaptersPerPage = 50;
+
   useEffect(() => {
 
     const fetchManga = async () => {
       
       try {
         
-        const response = await fetch(`/api/manga/${slug}`);
+        const response = await fetch(`/api/manga/${slug}?page=${currentPage}`);
         if (!response.ok) {
           throw new Error("Failed to fetch manga data");
         }
@@ -27,6 +30,7 @@ export default function MangaDetail({ params }) {
         const data = await response.json();
         setManga(data);
         setChapters(data.chapters);
+        setTotalChapters(data.totalChapters);
 
       } catch(error) {
           console.error("Error fetching manga data:", error);
@@ -38,7 +42,7 @@ export default function MangaDetail({ params }) {
 
     fetchManga();
 
-  }, [slug]);
+  }, [slug, currentPage]);
 
   const handleChapterClick = async (chapterId) => {
 
@@ -66,6 +70,19 @@ export default function MangaDetail({ params }) {
 
   };
 
+  const handleNextPage = () => {
+    const totalPageCount = Math.ceil(totalChapters / chaptersPerPage);
+    if (currentPage < totalPageCount) {
+      setCurrentPage(currentPage + 1);
+    }
+  };
+
+  const handlePreviousPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage(currentPage - 1);
+    }
+  };
+
   if (!manga) {
     return <p>Loading...</p>;
   }
@@ -79,16 +96,49 @@ export default function MangaDetail({ params }) {
       
       manga.chapters.length > 0 ? 
         
-        (<ul className={styles.chapterList}>
-          {chapters.map((chapter) => (
+      (
+
+        <div>
+          <ul className={styles.chapterList}>
+            {chapters.map((chapter) => (
               <li key={chapter.id}>
                 <button className={styles.readButton} onClick={() => handleChapterClick(chapter.id)}>
                   Chapter {chapter.attributes.chapter}: {chapter.attributes.title || "No Title"}
                 </button>
               </li>
-            )
-          )}          
-        </ul>) : (<p> No chapters available.</p>)
+              )
+            )}          
+          </ul>
+        
+          <div className={styles.pagination}>
+            
+            <button
+              onClick={handlePreviousPage}
+              disabled={currentPage === 1}
+              className={styles.paginationButton}
+            >
+
+            Previous
+
+            </button>
+            
+            <span>
+              Page {currentPage} of {Math.ceil(totalChapters / chaptersPerPage)}
+            </span>
+
+            <button
+              onClick={handleNextPage}
+              disabled={currentPage === Math.ceil(totalChapters / chaptersPerPage)}
+              className={styles.paginationButton}
+            >
+            
+            Next
+
+            </button>
+          </div>  
+        </div>
+      
+      ) : (<p> No chapters available.</p>)
         
       }
 

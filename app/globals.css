@@ -453,6 +453,11 @@ footer {
   font-weight: 700;
 }
 
+.manga-item.highlight {
+  background-color: #f0f0f0;
+  color: #d53c6a;
+}
+
 .nosearch {
   padding: 10px 30px;
 }
@@ -513,6 +518,16 @@ footer {
 }
 
 .menu-mini a:hover {
+  color: #d53c6a;
+  font-weight: 800;
+}
+
+.nav a {
+  color: white;
+  transition: color 0.3s ease-in-out;
+}
+
+.nav a:hover {
   color: #d53c6a;
   font-weight: 800;
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import ArrowDown from "../arrow-down/page";
 import { FaBars, FaTimes } from "react-icons/fa";
 import Link from "next/link";
@@ -9,6 +9,7 @@ export default function Header() {
   const [filteredMangaList, setFilteredMangaList] = useState([]);
   const [dropdownActive, setDropdownActive] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState(-1);
 
   useEffect(() => {
     const fetchMangaData = async () => {
@@ -28,10 +29,12 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    const filtered = mangaList.filter((manga) =>
-      manga.title.toLowerCase().includes(input.toLowerCase())
+    const filtered = mangaList.filter(
+      (manga) =>
+        manga.title && manga.title.toLowerCase().includes(input.toLowerCase())
     );
     setFilteredMangaList(filtered);
+    setSelectedIndex(-1);
   }, [input, mangaList]);
 
   const handleDropdownToggle = () => {
@@ -41,6 +44,35 @@ export default function Header() {
   const toggleMenu = () => {
     setIsOpen(!isOpen);
   };
+
+  const handleKeyDown = useCallback(
+    (event) => {
+      if (event.key === "ArrowDown") {
+        setSelectedIndex((prevIndex) =>
+          prevIndex < filteredMangaList.length - 1 ? prevIndex + 1 : prevIndex
+        );
+        event.preventDefault();
+      } else if (event.key === "ArrowUp") {
+        setSelectedIndex((prevIndex) =>
+          prevIndex > 0 ? prevIndex - 1 : prevIndex
+        );
+        event.preventDefault();
+      } else if (event.key === "Enter") {
+        if (selectedIndex >= 0) {
+          const selectedManga = filteredMangaList[selectedIndex];
+          window.location.href = `/manga/${selectedManga.slug}`;
+        }
+      }
+    },
+    [filteredMangaList, selectedIndex]
+  );
+
+  useEffect(() => {
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [handleKeyDown]);
 
   return (
     <header>
@@ -112,11 +144,15 @@ export default function Header() {
             filteredMangaList.length > 0 ? "active" : ""
           }`}>
           {filteredMangaList.length > 0 ? (
-            filteredMangaList.map((manga) => (
-              <Link key={manga.slug} href={`/manga/${manga.slug}`}>
-                <div className="manga-item">
-                  <h3>{manga.title}</h3>
-                </div>
+            filteredMangaList.map((manga, index) => (
+              <Link
+                key={manga.slug}
+                href={`/manga/${manga.slug}`}
+                onMouseEnter={() => setSelectedIndex(index)}
+                className={`manga-item ${
+                  selectedIndex === index ? "highlight" : ""
+                }`}>
+                <h3>{manga.title}</h3>
               </Link>
             ))
           ) : (

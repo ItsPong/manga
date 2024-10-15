@@ -45,6 +45,13 @@ export default function TopManga() {
     setIndex((prevIndex) => (prevIndex - 1 + 4) % 4);
   };
 
+  const truncateTitle = (title) => {
+    if (title.length > 20) {
+      return title.substring(0, 20) + "...";
+    }
+    return title;
+  };
+
   return (
     <div className={styles.container}>
       <div className={styles.mainImage}>
@@ -56,7 +63,9 @@ export default function TopManga() {
               backgroundImage: `url("${mangaList[index].image}")`,
             }}>
             <div className={styles.content}>
-              <div className={styles.name}>{mangaList[index]?.title}</div>
+              <div className={styles.name}>
+                {truncateTitle(mangaList[index]?.title)}
+              </div>
               <div className={styles.des}>
                 {mangaList[index]?.description || "No description available"}
               </div>

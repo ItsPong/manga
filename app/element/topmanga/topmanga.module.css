@@ -75,9 +75,9 @@
   font-size: 4rem;
   font-weight: 800;
   color: white;
-  white-space: nowrap;
+  /* white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
+  text-overflow: ellipsis; */
 }
 
 .content .des {

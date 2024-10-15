@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Header from "../element/header/page";
+import Footer from "../element/footer/page";
+import styles from "./search-results.module.css"
 
 const SearchResults = () => {
 
@@ -61,25 +64,30 @@ const SearchResults = () => {
   }, []);
 
   return (
-    <div>
-      <h1>Search Results</h1>
-      {isSearching && <p style={{ color: "blue" }}>Still searching...</p>} {}
-      {error && <p style={{ color: "red" }}>{error}</p>} {}
-      {!isSearching && searchResults.length > 0 ? (
-        <ul>
-          {searchResults.map((manga) => (
-            <li key={manga.id}>
-              <Link href={`/manga/${manga.id}`}>
-                {manga.attributes.title.en || manga.attributes.title.ja}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        !isSearching && <p>No results found for "{query}"</p>
-      )}
+    <div className={styles.container}>
+      <Header />
+      <main className={styles.main}>
+        <h1 className={styles.title}>Search Results</h1>
+        {isSearching && <p className={styles.searchingText}>Still searching...</p>}
+        {error && <p className={styles.error}>{error}</p>}
+        {!isSearching && searchResults.length > 0 ? (
+          <ul className={styles.resultsList}>
+            {searchResults.map((manga) => (
+              <li key={manga.id} className={styles.resultItem}>
+                <Link href={`/manga/${manga.id}`} className={styles.resultLink}>
+                  {manga.attributes.title.en || manga.attributes.title.ja}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          !isSearching && <p className={styles.noResults}>No results found for "{query}"</p>
+        )}
+      </main>
+      <Footer />
     </div>
   );
+
 };
 
 export default SearchResults;

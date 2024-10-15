@@ -1,9 +1,16 @@
-export async function GET() {
+export async function GET(request) {
+  const url = new URL(request.url);
+  const top = url.searchParams.get("top");
+  const limit = 20;
+
   try {
-    // Tampilkan manga yang ratingnya cenderung tinggi-tinggi aja
-    // Klo gak gini anjirr cokk isinya NSFW semua
+    // Requests where offset + size > 10.000 will be rejected.
+    // Offset Limit = 10.000
+    const randomOffset = Math.floor(Math.random() * (10000 - limit));
     const response = await fetch(
-      "https://api.mangadex.org/manga?limit=24&includes[]=cover_art&order[rating]=desc"
+      `https://api.mangadex.org/manga?limit=${limit}&offset=${
+        top ? 0 : randomOffset
+      }&includes[]=cover_art${top ? "&order[rating]=desc" : ""}`
     );
 
     if (!response.ok) {

@@ -3,11 +3,6 @@
 import Header from "../element/header/page";
 import Footer from "../element/footer/page";
 import styles from "./about.module.css";
-import {
-  BsWhatsapp,
-  BsEnvelopeAtFill,
-  BsFillTelephoneOutboundFill,
-} from "react-icons/bs"; // Icons
 
 export default function AboutUs() {
   const teamMembers = [
@@ -70,7 +65,7 @@ export default function AboutUs() {
                 Hubungi tim kami Senin-Jumat dari jam 8 pagi sampai 5 sore.
               </p>
               <div className={styles.contactDetails}>
-                <BsFillTelephoneOutboundFill />
+                <i class="fa-solid fa-phone"></i>
                 <span className={styles.phoneNumber}>+62 812-1234-567</span>
               </div>
 
@@ -80,11 +75,11 @@ export default function AboutUs() {
               </p>
               <div className={styles.chatLinks}>
                 <div className={styles.chatLink}>
-                  <BsEnvelopeAtFill />
-                  <span>Kirim melalui email</span>
+                  <i class="fa-solid fa-envelope"></i>
+                  <span> Kirim melalui email</span>
                 </div>
                 <div className={styles.chatLink}>
-                  <BsWhatsapp />
+                  <i class="fa-brands fa-whatsapp"></i>
                   <span>Kirim melalui WhatsApp</span>
                 </div>
               </div>

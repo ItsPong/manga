@@ -9,7 +9,7 @@ export default function TopManga() {
   useEffect(() => {
     const fetchMangaData = async () => {
       try {
-        const response = await fetch("/api/manga");
+        const response = await fetch("/api/manga?top=true");
         if (!response.ok) {
           throw new Error("Network response was not ok");
         }

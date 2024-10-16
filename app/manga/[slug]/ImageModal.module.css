@@ -1,49 +1,74 @@
 .modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.9); /* Darker background for better contrast */
-    display: flex;
-    justify-content: center;
-    align-items: flex-start; /* Align items to the start */
-    overflow: auto; /* Enable scrolling if the images exceed viewport height */
-    z-index: 1000; /* Ensure it appears above other content */
-  }
-  
-  .imageContainer {
-    display: flex;
-    flex-direction: column; /* Stack images vertically */
-    align-items: center; /* Center images horizontally */
-    padding: 20px; /* Add some padding */
-    gap: 10px; /* Space between images */
-  }
-  
-  .image {
-    width: auto; /* Let width be auto */
-    height: 100vh; /* Full height of the viewport */
-    object-fit: contain; /* Maintain aspect ratio */
-    margin: 0; /* Remove margin */
-  }
-  
-  /* Styles for the close button */
-  .closeButton {
-    position: fixed; /* Fixed position so it follows the scroll */
-    top: 20px; /* Adjust the distance from the top */
-    right: 20px; /* Adjust the distance from the right */
-    background-color: #ff4d4d; /* Red background for visibility */
-    color: white; /* White text color */
-    border: none; /* Remove border */
-    border-radius: 5px; /* Rounded corners */
-    padding: 10px 20px; /* Padding for a larger button */
-    font-size: 18px; /* Increase font size */
-    cursor: pointer; /* Change cursor on hover */
-    z-index: 1001; /* Ensure it is above other content */
-    transition: background-color 0.3s; /* Smooth transition for hover effect */
-  }
-  
-  .closeButton:hover {
-    background-color: #ff1a1a; /* Darker red on hover */
-  }
-  
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; 
+  overflow: auto; 
+  z-index: 1000; 
+}
+
+.imageContainer {
+  display: flex;
+  flex-direction: column; 
+  align-items: center; 
+  padding: 20px; 
+  gap: 10px; 
+}
+
+.horizontalContainer {
+  display: flex; /* Change to flex to display images horizontally */
+  overflow-x: auto; /* Allow horizontal scrolling */
+  padding: 20px;
+}
+
+.image {
+  width: auto; 
+  height: 100vh; 
+  object-fit: contain; 
+  margin: 0; 
+}
+
+/* Styles for the close button */
+.closeButton {
+  position: fixed; 
+  top: 20px; 
+  right: 20px; 
+  background-color: #ff4d4d; 
+  color: white; 
+  border: none; 
+  border-radius: 5px; 
+  padding: 10px 20px; 
+  font-size: 18px; 
+  cursor: pointer; 
+  z-index: 1001; 
+  transition: background-color 0.3s; 
+}
+
+.closeButton:hover {
+  background-color: #ff1a1a; 
+}
+
+/* Styles for the view button */
+.viewButton {
+  position: fixed;
+  top: 70px; /* Adjust position based on your layout */
+  right: 20px; 
+  background-color: #0070f3; /* Primary color */
+  color: white; 
+  border: none; 
+  border-radius: 5px; 
+  padding: 10px 20px; 
+  font-size: 18px; 
+  cursor: pointer; 
+  z-index: 1001; 
+  transition: background-color 0.3s; 
+}
+
+.viewButton:hover {
+  background-color: #005bb5; /* Darker on hover */
+}
